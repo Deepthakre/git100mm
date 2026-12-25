@@ -34,7 +34,7 @@ const INITIAL_LABEL: LabelDraft = {
   email: 'support@example.com',
   website: 'www.example.com',
   helpline: '+91 1800 123 4567',
-  footer: 'For testing only',
+  footer: '',
 };
 
 const PAPER: LabelPaper = {

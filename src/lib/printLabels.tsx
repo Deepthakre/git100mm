@@ -165,13 +165,16 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
     .product-qr { flex:0 0 ${qr}mm; width:${qr}mm; height:${qr}mm; }
     .product-qr svg { display:block; width:100%; height:100%; }
     .product-details {
-      min-width:0; flex:1 1 auto; overflow:hidden; font-size:10px; line-height:1.22;
+      min-width:0; flex:1 1 auto; overflow:hidden; font-size:11px; line-height:1.22;
     }
-    .product-detail { margin:0 0 .7mm; overflow-wrap:anywhere; }
+    .product-detail {
+      margin:0 0 .7mm; padding-bottom:.4mm; overflow-wrap:anywhere;
+      border-bottom:.2mm solid #b8b8b8;
+    }
     .product-qr-id { font-size:9px; font-weight:700; }
     .product-footer {
       flex:0 0 auto; padding-top:0; border-top:.35mm solid #111;
-      overflow:hidden; font-size:9px !important; line-height:1.2;
+      overflow:hidden; font-size:10px !important; line-height:1.2;
     }
     .product-address { margin-top:.4mm; overflow-wrap:anywhere; }
     .product-contacts { display:flex; flex-wrap:wrap; column-gap:2mm; row-gap:.3mm; }
