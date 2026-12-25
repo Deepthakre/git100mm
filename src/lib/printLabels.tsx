@@ -19,7 +19,7 @@ export interface LabelPaper {
   columns: 1 | 2;
   /** Usable roll width in mm; used when printing two labels across. */
   rollWidth: number;
-  /** Rotates the complete 100 x 70 or 100 x 80 mm design. */
+  /** Rotates the complete 100 mm wide design. */
   rotate: boolean;
 }
 
@@ -30,7 +30,7 @@ function esc(s: string): string {
 // Starting font size in px; the print document reduces it if the rows overflow.
 function startFontFor(width: number, height: number): number {
   if (width <= 50) return 6.67;
-  if (width === 100 && (height === 70 || height === 80)) return 10;
+  if (width === 100 && (height === 70 || height === 80 || height === 90)) return 10;
   if (width === 100 && height === 100) return 11.5;
   return 8;
 }
@@ -70,9 +70,9 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
   const pageWidth = paper.columns === 2 ? paper.rollWidth : width;
   const isCompactSquare = width === 50 && height === 50;
   const isLargeSquare = width === 100 && height === 100;
-  const isProductLabel = width === 100 && (height === 70 || height === 80);
+  const isProductLabel = width === 100 && (height === 70 || height === 80 || height === 90);
   const isLandscape = width > height;
-  const rotateDesign = paper.rotate && width === 100 && (height === 70 || height === 80 || height === 100);
+  const rotateDesign = paper.rotate && width === 100 && (height === 70 || height === 80 || height === 90 || height === 100);
   const rotatedTransform = width === height
     ? 'translate(-50%,-50%) rotate(90deg)'
     : 'translate(-83%,-40%) rotate(90deg)';
