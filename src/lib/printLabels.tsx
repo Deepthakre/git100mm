@@ -72,7 +72,10 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
   const isLargeSquare = width === 100 && height === 100;
   const isProductLabel = width === 100 && (height === 70 || height === 80);
   const isLandscape = width > height;
-  const rotateDesign = paper.rotate && width === 100 && (height === 70 || height === 80);
+  const rotateDesign = paper.rotate && width === 100 && (height === 70 || height === 80 || height === 100);
+  const rotatedTransform = width === height
+    ? 'translate(-50%,-50%) rotate(90deg)'
+    : 'translate(-83%,-40%) rotate(90deg)';
   const padding = isCompactSquare ? 1 : isProductLabel ? 1.5 : 2;
   const padX = padding;
   const padY = padding;
@@ -141,7 +144,7 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
     .rotated-content {
       position:absolute; top:50%; left:50%; width:${height}mm; height:${width}mm;
       padding:${padY}mm ${padX}mm; overflow:hidden; display:flex; flex-direction:row;
-      align-items:center; gap:${gap}mm; transform:translate(-83%,-40%) rotate(90deg);
+      align-items:center; gap:${gap}mm; transform:${rotatedTransform};
       transform-origin:center;
     }
     .rotated-content .info { width:auto; height:auto; flex:1; }
