@@ -1,10 +1,10 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
-import { ROLE_HOME } from './lib/constants';
 import { PainterLayout } from './context/PainterAuthContext';
+import PrintTestPage from './pages/PrintTestPage';
 
 // Route-level code splitting: each page ships as its own chunk and is only
 // fetched when the user actually navigates there, instead of one big bundle
@@ -31,21 +31,17 @@ function RouteFallback() {
   );
 }
 
-function RootRedirect() {
-  const { user, initializing } = useAuth();
-  if (initializing) return <RouteFallback />;
-  if (!user) return <Navigate to="/login" replace />;
-  return <Navigate to={ROLE_HOME[user.role] || '/login'} replace />;
-}
+function RoutedApp() {
+  const { pathname } = useLocation();
 
-export default function App() {
+  if (pathname === '/' || pathname === '/print-test') {
+    return <PrintTestPage />;
+  }
+
   return (
-    <ErrorBoundary>
-      <AuthProvider>
-        <BrowserRouter>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<RootRedirect />} />
+    <AuthProvider>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
 
@@ -117,11 +113,19 @@ export default function App() {
                 }
               />
 
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-      </AuthProvider>
+          <Route path="*" element={<Navigate to="/print-test" replace />} />
+        </Routes>
+      </Suspense>
+    </AuthProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <BrowserRouter>
+        <RoutedApp />
+      </BrowserRouter>
     </ErrorBoundary>
   );
 }
