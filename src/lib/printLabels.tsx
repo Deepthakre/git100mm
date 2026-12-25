@@ -41,8 +41,9 @@ function renderProductLabel(label: PrintableLabel, qrMarkup: string): string {
     ...(pairedKey && pairedValue !== undefined ? [{ key: pairedKey, value: pairedValue }] : []),
   ]);
   const company = entries.find((entry) => entry.key === 'Manufactured By');
+  const productName = entries.find((entry) => entry.key === 'Product Name');
   const footerKeys = new Set(['Manufactured By', 'Address', 'Email', 'Website', 'Helpline']);
-  const details = entries.filter((entry) => !footerKeys.has(entry.key));
+  const details = entries.filter((entry) => !footerKeys.has(entry.key) && entry.key !== 'Product Name');
   const address = entries.find((entry) => entry.key === 'Address');
   const contactEntries = entries.filter((entry) => ['Email', 'Website', 'Helpline'].includes(entry.key));
   const detailMarkup = details.map(({ key, value }) =>
@@ -54,7 +55,7 @@ function renderProductLabel(label: PrintableLabel, qrMarkup: string): string {
   const note = label.footer ? `<div class="product-note">${esc(label.footer)}</div>` : '';
 
   return `<div class="product-label">
-    <header class="product-header">${esc(company?.value || 'Product Information')}</header>
+    <header class="product-header">${esc(productName?.value || 'Product Information')}</header>
     <div class="product-main"><div class="product-qr">${qrMarkup}</div><div class="product-details">${detailMarkup}</div></div>
     <footer class="product-footer">
       ${company ? `<span class="product-contact"><strong>Manufactured By:</strong> ${esc(company.value)}</span>` : ''}
@@ -151,8 +152,9 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
     .product-label-section { display:block; padding:0; }
     .product-label {
       width:100%; height:100%; min-height:0; display:flex; flex-direction:column; gap:.2mm;
-      padding:${padY}mm ${padX}mm; overflow:hidden; font-family:Arial, Helvetica, sans-serif;
+      padding:${padY}mm ${padX}mm; overflow:hidden; font-family:Arial, Helvetica, sans-serif; font-weight:700;
     }
+    .product-label .v { font-weight:700; }
     .product-header {
       text-align: center;
       flex:0 0 auto; padding:0; border-bottom:.45mm solid #111;
@@ -166,7 +168,6 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
       min-width:0; flex:1 1 auto; overflow:hidden; font-size:10px; line-height:1.22;
     }
     .product-detail { margin:0 0 .7mm; overflow-wrap:anywhere; }
-    .product-name { font-size:12px; line-height:1.15; font-weight:700; margin-bottom:1mm; }
     .product-qr-id { font-size:9px; font-weight:700; }
     .product-footer {
       flex:0 0 auto; padding-top:0; border-top:.35mm solid #111;
