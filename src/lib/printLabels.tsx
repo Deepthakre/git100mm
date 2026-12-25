@@ -42,12 +42,15 @@ function renderProductLabel(label: PrintableLabel, qrMarkup: string): string {
   ]);
   const company = entries.find((entry) => entry.key === 'Manufactured By');
   const productName = entries.find((entry) => entry.key === 'Product Name');
+  const mrp = entries.find((entry) => entry.key === 'MRP');
   const footerKeys = new Set(['Manufactured By', 'Address', 'Email', 'Website', 'Helpline']);
-  const details = entries.filter((entry) => !footerKeys.has(entry.key) && entry.key !== 'Product Name');
+  const details = entries.filter((entry) =>
+    !footerKeys.has(entry.key) && entry.key !== 'Product Name' && entry.key !== 'MRP'
+  );
   const address = entries.find((entry) => entry.key === 'Address');
   const contactEntries = entries.filter((entry) => ['Email', 'Website', 'Helpline'].includes(entry.key));
   const detailMarkup = details.map(({ key, value }) =>
-    `<div class="product-detail${key === 'Product Name' ? ' product-name' : ''}${key === 'QR ID' ? ' product-qr-id' : ''}"><span class="k">${esc(key)}:</span> <span class="v">${esc(value)}</span></div>`
+    `<div class="product-detail"><span class="k">${esc(key)}:</span> <span class="v">${esc(value)}</span></div>`
   ).join('');
   const contactMarkup = contactEntries.map(({ key, value }) =>
     `<span class="product-contact"><strong>${esc(key)}:</strong> ${esc(value)}</span>`
@@ -57,6 +60,7 @@ function renderProductLabel(label: PrintableLabel, qrMarkup: string): string {
   return `<div class="product-label">
     <header class="product-header">${esc(productName?.value || 'Product Information')}</header>
     <div class="product-main"><div class="product-qr">${qrMarkup}</div><div class="product-details">${detailMarkup}</div></div>
+    ${mrp ? `<div class="product-mrp"><span>${esc(mrp.key)}:</span> <strong>${esc(mrp.value)}</strong></div>` : ''}
     <footer class="product-footer">
       ${company ? `<span class="product-contact"><strong>Manufactured By:</strong> ${esc(company.value)}</span>` : ''}
       ${address ? `<div class="product-address"><strong>Address:</strong> ${esc(address.value)}</div>` : ''}
@@ -154,7 +158,7 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
       width:100%; height:100%; min-height:0; display:flex; flex-direction:column; gap:.2mm;
       padding:${padY}mm ${padX}mm; overflow:hidden; font-family:Arial, Helvetica, sans-serif; font-weight:700;
     }
-    .product-label .v { font-weight:700; }
+    .product-details, .product-details *, .product-footer, .product-footer *, .product-mrp, .product-mrp * { font-weight:700; }
     .product-header {
       text-align: center;
       flex:0 0 auto; padding:0; border-bottom:.45mm solid #111;
@@ -171,7 +175,10 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
       margin:0 0 .7mm; padding-bottom:.4mm; overflow-wrap:anywhere;
       border-bottom:.2mm solid #b8b8b8;
     }
-    .product-qr-id { font-size:9px; font-weight:700; }
+    .product-mrp {
+      align-self:stretch; display:flex; align-items:center; justify-content:space-between;
+      margin:.4mm 0; padding:.7mm 1.5mm; border:.3mm solid #111; font-size:11px; line-height:1.1;
+    }
     .product-footer {
       flex:0 0 auto; padding-top:0; border-top:.35mm solid #111;
       overflow:hidden; font-size:10px !important; line-height:1.2;
