@@ -30,7 +30,7 @@ function esc(s: string): string {
 // Starting font size in px; the print document reduces it if the rows overflow.
 function startFontFor(width: number, height: number): number {
   if (width <= 50) return 6.67;
-  if (width === 100 && (height === 70 || height === 80 || height === 90)) return 10;
+  if (width === 100 && (height === 70 || height === 80 || height === 90 || height === 95)) return 10;
   if (width === 100 && height === 100) return 11.5;
   return 8;
 }
@@ -75,9 +75,9 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
   const pageWidth = paper.columns === 2 ? paper.rollWidth : width;
   const isCompactSquare = width === 50 && height === 50;
   const isLargeSquare = width === 100 && height === 100;
-  const isProductLabel = width === 100 && (height === 70 || height === 80 || height === 90);
+  const isProductLabel = width === 100 && (height === 70 || height === 80 || height === 90 || height === 95);
   const isLandscape = width > height;
-  const rotateDesign = paper.rotate && width === 100 && (height === 70 || height === 80 || height === 90 || height === 100);
+  const rotateDesign = paper.rotate && width === 100 && (height === 70 || height === 80 || height === 90 || height === 95 || height === 100);
   const rotatedTransform = width === height
     ? 'translate(-50%,-50%) rotate(90deg)'
     : 'translate(-83%,-40%) rotate(90deg)';
