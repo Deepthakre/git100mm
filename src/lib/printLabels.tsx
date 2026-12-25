@@ -176,7 +176,7 @@ export function buildLabelsHtml(labels: PrintableLabel[], paper: LabelPaper): st
       border-bottom:.2mm solid #b8b8b8;
     }
     .product-mrp {
-      align-self:stretch; display:flex; align-items:center; justify-content:space-between;
+      align-self:stretch; display:flex; align-items:center; justify-content:flex-start; gap:1mm;
       margin:.4mm 0; padding:.7mm 1.5mm; border:.3mm solid #111; font-size:11px; line-height:1.1;
     }
     .product-footer {

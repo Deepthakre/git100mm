@@ -20,12 +20,12 @@ interface LabelDraft {
 }
 
 const INITIAL_LABEL: LabelDraft = {
-  qrValue: 'https://example.com/verify/TEST-10095',
-  qrId: 'TEST-10095',
+  qrValue: 'https://example.com/verify/TEST-10090',
+  qrId: 'TEST-10090',
   productName: 'Premium Interior Emulsion',
   itemCode: 'ACM-INT-001',
   batchNumber: 'BATCH-2026-001',
-  uspNumber: 'USP-10095',
+  uspNumber: 'USP-10090',
   manufacturingDate: '25-Dec-2026',
   size: '20 L',
   mrp: '4,999',
@@ -39,7 +39,7 @@ const INITIAL_LABEL: LabelDraft = {
 
 const PAPER: LabelPaper = {
   width: 100,
-  height: 95,
+  height: 90,
   columns: 1,
   rollWidth: 100,
   rotate: false,
@@ -89,11 +89,11 @@ function LabelPreview({ label, rotate }: { label: PrintableLabel; rotate: boolea
   return (
     <div className="print-test-preview-frame">
       <iframe
-        title="100 by 95 millimeter label preview"
+        title="100 by 90 millimeter label preview"
         srcDoc={html}
         onLoad={(event) => {
           const doc = event.currentTarget.contentDocument;
-          if (doc) fitLabelText(doc, 100, 95);
+          if (doc) fitLabelText(doc, 100, 90);
         }}
       />
     </div>
@@ -109,7 +109,7 @@ export default function PrintTestPage() {
   const paper = useMemo(() => ({ ...PAPER, rotate }), [rotate]);
 
   function print(count: number) {
-    if (!window.confirm(`Print ${count} ${count === 1 ? 'label' : 'labels'} on 100 × 95 mm stock${rotate ? ' (rotated 90°)' : ''}? Confirm the matching paper size in your printer settings.`)) {
+    if (!window.confirm(`Print ${count} ${count === 1 ? 'label' : 'labels'} on 100 × 90 mm stock${rotate ? ' (rotated 90°)' : ''}? Confirm the matching paper size in your printer settings.`)) {
       return;
     }
     printThermalLabels(Array.from({ length: count }, () => label), paper);
@@ -120,10 +120,10 @@ export default function PrintTestPage() {
       <header className="print-test-header">
         <div>
           <div className="print-test-eyebrow">ACMEPAINT · PRINT LAB</div>
-          <h1>100 × 95 mm label test</h1>
+          <h1>100 × 90 mm label test</h1>
           <p>Prepare, preview, and test-print a product label. No account or production data required.</p>
         </div>
-        <span className="print-test-size-badge">100 × 95 mm · 1 across</span>
+        <span className="print-test-size-badge">100 × 90 mm · 1 across</span>
       </header>
 
       <div className="print-test-layout">
@@ -156,13 +156,13 @@ export default function PrintTestPage() {
           <div className="print-test-card-heading">
             <div>
               <h2>Print setup</h2>
-              <p>Physical label size is fixed to 100 × 95 mm.</p>
+              <p>Physical label size is fixed to 100 × 90 mm.</p>
             </div>
           </div>
 
           <div className="print-test-orientation">
             <span className="print-test-control-label">Design orientation</span>
-            <div className="print-test-toggle-group" role="group" aria-label="100 by 95 millimeter label orientation">
+            <div className="print-test-toggle-group" role="group" aria-label="100 by 90 millimeter label orientation">
               <button type="button" aria-pressed={!rotate} className={!rotate ? 'is-selected' : ''} onClick={() => setRotate(false)}>
                 Normal
               </button>
@@ -198,7 +198,7 @@ export default function PrintTestPage() {
 
           <div className="print-test-note">
             <strong>Before printing</strong>
-            <p>In the browser print dialog, select your label printer, set paper to 100 × 95 mm, use 100% scale, and disable extra margins or fit-to-page scaling.</p>
+            <p>In the browser print dialog, select your label printer, set paper to 100 × 90 mm, use 100% scale, and disable extra margins or fit-to-page scaling.</p>
           </div>
         </aside>
 
@@ -206,7 +206,7 @@ export default function PrintTestPage() {
           <div className="print-test-card-heading">
             <div>
               <h2>Live label preview</h2>
-              <p>Preview at the correct 100:95 aspect ratio. Print output uses millimeter page sizing.</p>
+              <p>Preview at the correct 100:90 aspect ratio. Print output uses millimeter page sizing.</p>
             </div>
             <span className="print-test-preview-tag">1 label / row</span>
           </div>
